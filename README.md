@@ -334,7 +334,31 @@ Vous trouverez dans le répertoire `bin` plusieurs exécutables gérant le forma
 
 ### Exercice 4 : prise en main des programmes fournis 
 
-Tester les programmes fournis pour vérifier qu'ils respectent les contraintes décrites dans le cahier des charges, en utilisant les  options proposées ou des redirections. 
+Tester les programmes fournis pour vérifier qu'ils respectent les contraintes décrites dans le cahier des charges, en utilisant les  options proposées ou des redirections : 
+
+```bash
+./generer -l 10 -h 10 -t parfait -o parfait_10x10.json
+./generer -l 10 -h 10 -t parfait -d 0 -a 99 -o parfait_10x10_0-99.json
+./afficher -i parfait_10x10.json -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+./afficher -i parfait_10x10_0-99.json -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+./resoudre -i parfait_10x10_0-99.json -o parfait_10x10_0-99_solved.json
+./afficher -i parfait_10x10_0-99_solved.json -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+
+./generer -l 10 -h 10 -t imparfait  -o imparfait_10x10.json
+./generer -l 10 -h 10 -t imparfait  -o imparfait_10x10.json -d 0 -a 99
+./afficher -i imparfait_10x10.json -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+./resoudre -i imparfait_10x10.json -o imparfait_10x10_solved.json
+./afficher -i imparfait_10x10_solved.json -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+
+./generer -l 10 -h 10 -t parfait | ./afficher -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+
+./generer -l 10 -h 10 -t imparfait -d 0 -a 50| ./afficher -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+
+./generer -l 10 -h 10 -t parfait -d0 -a99| ./resoudre | ./afficher -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+
+./generer -l 10 -h 10 -t imparfait -d0 -a99| ./resoudre | ./afficher -r ../../affichage/tiles/2d_maze_tiles_red.png -w ../../affichage/tiles/2d_maze_tiles_white.png -t 64 -o voir.png
+```
+
 
 ### Exercice 5 : prise en main des solutions d'affichage graphique des labyrinthes
 
